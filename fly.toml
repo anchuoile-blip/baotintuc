@@ -3,13 +3,17 @@ primary_region = "sin"
 
 [http_service]
   auto_start_machines = true
-  auto_stop_machines = true
+  auto_stop_machines = "stop"
   force_https = true
   internal_port = 8080
-  min_machines_running = 0
+  min_machines_running = 1
   processes = ["app"]
+
+[mounts]
+  source = "data"
+  destination = "/data"
 
 [[vm]]
   cpu_kind = "shared"
   cpus = 1
-  memory = "1gb"
+  memory = "512mb"
