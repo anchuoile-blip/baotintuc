@@ -934,11 +934,7 @@ TEMPLATES["admin_login.html"] = """<!DOCTYPE html>
         <input name="password" type="password" required class="w-full px-4 py-2.5 bg-stone-950 border border-stone-800 rounded-lg text-sm text-white focus:outline-none focus:border-red-500">
       </div>
       <button class="w-full bg-red-600 hover:bg-red-500 text-white font-semibold py-2.5 rounded-lg text-sm transition">Đăng nhập</button>
-      <div class="text-[11px] text-stone-500 text-center leading-relaxed pt-1">
-        admin / admin123 (Quản trị)<br>
-        editor / editor123 (Biên tập)<br>
-        author / author123 (Phóng viên)
-      </div>
+      
     </form>
     <p class="text-center mt-4"><a href="{{ url_for('index') }}" class="text-xs text-stone-400 hover:text-white">← Về trang chủ báo</a></p>
   </div>
