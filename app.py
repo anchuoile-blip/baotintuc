@@ -8,9 +8,9 @@ from jinja2 import DictLoader
 
 app = Flask(__name__)
 app.secret_key = "bao-viet-secret-key-2025"
-UPLOAD_DIR = os.path.join("static", "uploads")
+UPLOAD_DIR = "/tmp/uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
-DB = "database.db"
+DB = "/tmp/database.db"
 ALLOWED_EXT = {"png", "jpg", "jpeg", "webp", "gif"}
 
 # ========================= DATABASE =========================
