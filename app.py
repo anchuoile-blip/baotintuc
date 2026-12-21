@@ -1,3 +1,4 @@
+
 import os, re, sqlite3, unicodedata, uuid
 from datetime import datetime, timedelta
 from functools import wraps
@@ -8,6 +9,8 @@ from jinja2 import DictLoader
 
 app = Flask(__name__)
 app.secret_key = "bao-viet-secret-key-2025"
+
+# Fly.io không cho ghi vào thư mục code, phải dùng /tmp
 UPLOAD_DIR = "/tmp/uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 DB = "/tmp/database.db"
@@ -248,6 +251,9 @@ def init_db():
     conn.commit()
     conn.close()
 
+# GỌI INIT NGAY KHI IMPORT (để Gunicorn trên Fly.io cũng tạo bảng)
+init_db()
+
 # ========================= HELPERS =========================
 def get_settings():
     conn = db()
@@ -313,7 +319,7 @@ def save_upload(file):
     filename = f"{uuid.uuid4().hex}.{ext}"
     path = os.path.join(UPLOAD_DIR, filename)
     file.save(path)
-    return "/static/uploads/" + filename
+    return "/uploads/" + filename
 
 def get_article_by_slug(slug):
     conn = db()
@@ -394,6 +400,12 @@ def inject_globals():
         page_url=page_url,
         now=datetime.now(),
     )
+
+# ========================= ROUTE PHỤC VỤ ẢNH UPLOAD =========================
+@app.route("/uploads/<path:filename>")
+def uploaded_file(filename):
+    from flask import send_from_directory
+    return send_from_directory(UPLOAD_DIR, filename)
 
 # ========================= TEMPLATES =========================
 TEMPLATES = {}
@@ -1212,7 +1224,6 @@ TEMPLATES["admin_articles.html"] = """{% extends "admin_base.html" %}
 {% endblock %}
 """
 
-# ====== TRÌNH SOẠN THẢO WYSIWYG ĐẦY ĐỦ (KHÔNG CẦN CDN) ======
 TEMPLATES["admin_article_form.html"] = """{% extends "admin_base.html" %}
 {% block title %}{{ 'Sửa bài' if article else 'Viết bài mới' }}{% endblock %}
 {% block header %}{{ 'Sửa bài viết' if article else 'Viết bài mới' }}{% endblock %}
@@ -1617,7 +1628,7 @@ TEMPLATES["admin_media.html"] = """{% extends "admin_base.html" %}
 {% block header %}Thư viện Media{% endblock %}
 {% block content %}
 <div class="bg-white border border-stone-200 rounded-xl p-5">
-  <p class="text-sm text-stone-500 mb-4">Ảnh được upload trong bài viết hoặc ảnh cover (thư mục <code class="bg-stone-100 px-1 rounded">static/uploads/</code>).</p>
+  <p class="text-sm text-stone-500 mb-4">Ảnh được upload trong bài viết hoặc ảnh cover (thư mục lưu trữ tạm trên máy chủ).</p>
   {% if files %}
   <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
     {% for f in files %}
@@ -2307,7 +2318,7 @@ def admin_media():
                 size = os.path.getsize(path)
                 files.append({
                     "name": name,
-                    "url": "/static/uploads/" + name,
+                    "url": "/uploads/" + name,
                     "size": round(size / 1024, 1)
                 })
     return render_template("admin_media.html", files=files)
@@ -2377,8 +2388,6 @@ def admin_contact_delete(id):
     return redirect(url_for("admin_contacts"))
 
 # ========================= RUN =========================
-init_db()
-
 if __name__ == "__main__":
     print("\n" + "=" * 58)
     print("  BÁO VIỆT — WEBSITE TIN TỨC ĐỘNG (FLASK + SQLITE)")
