@@ -2377,8 +2377,9 @@ def admin_contact_delete(id):
     return redirect(url_for("admin_contacts"))
 
 # ========================= RUN =========================
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     print("\n" + "=" * 58)
     print("  BÁO VIỆT — WEBSITE TIN TỨC ĐỘNG (FLASK + SQLITE)")
     print("  Trang chủ : http://127.0.0.1:5000")
