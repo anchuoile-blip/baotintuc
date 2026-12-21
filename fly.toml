@@ -2,7 +2,7 @@ app = "baotintuc"
 primary_region = "sin"
 
 [build]
-  builder = "paketobuildpacks/builder-jammy-base"
+  builder = "paketobuildpacks/builder:full"
 
 [http_service]
   auto_start_machines = true
