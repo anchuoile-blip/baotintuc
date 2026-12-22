@@ -454,10 +454,16 @@ TEMPLATES["public_base.html"] = """<!DOCTYPE html>
 
   <header class="bg-[#FAF9F6] masthead-rule">
     <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="text-center md:text-left">
-        <a href="{{ url_for('index') }}" class="font-serif text-4xl md:text-5xl font-extrabold tracking-tight text-[#141414]">{{ settings.site_name }}</a>
-        <p class="text-xs text-stone-500 mt-1 tracking-wide">{{ settings.slogan }}</p>
-      </div>
+      <div class="flex items-center gap-2.5 text-center md:text-left">
+  <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+    <rect x="2" y="2" width="44" height="44" rx="8" fill="#C0292B"/>
+    <path d="M14 14h20v4H14zM14 22h14v4H14zM14 30h20v4H14z" fill="#fff"/>
+  </svg>
+  <div>
+    <a href="{{ url_for('index') }}" class="font-serif text-4xl md:text-5xl font-extrabold tracking-tight text-[#141414] leading-none block">{{ settings.site_name }}</a>
+    <p class="text-xs text-stone-500 mt-1 tracking-wide">{{ settings.slogan }}</p>
+  </div>
+</div>
       <form action="{{ url_for('search') }}" method="GET" class="flex w-full md:w-72">
         <input type="text" name="q" value="{{ request.args.get('q','') }}" placeholder="Tìm kiếm tin tức..."
                class="w-full px-3.5 py-2 border border-stone-300 rounded-l bg-white text-sm focus:outline-none focus:border-[#C0292B]">
