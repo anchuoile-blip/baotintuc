@@ -11,9 +11,9 @@ app = Flask(__name__)
 app.secret_key = "bao-viet-secret-key-2025"
 
 # Fly.io không cho ghi vào thư mục code, phải dùng /tmp
-UPLOAD_DIR = "/tmp/uploads"
+UPLOAD_DIR = "/data/uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
-DB = "/tmp/database.db"
+DB = "/data/database.db"
 ALLOWED_EXT = {"png", "jpg", "jpeg", "webp", "gif"}
 
 # ========================= DATABASE =========================
